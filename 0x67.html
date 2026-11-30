@@ -2450,7 +2450,7 @@ color alone needs a system color (#210). */
   &middot; <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
   &middot; <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
 </p>
-<footer><a href="https://github.com/keepass-web/source-application/tree/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0</a> committed on <time id="commit-date" datetime="2026-11-28T10:40:13-05:00">2026-11-28T10:40:13-05:00</time><script>document.getElementById('commit-date').textContent = new Date(document.getElementById('commit-date').getAttribute('datetime')).toLocaleString();</script></footer>
+<footer><a href="https://github.com/keepass-web/source-application/tree/v1.0.1" target="_blank" rel="noopener noreferrer">v1.0.1</a> committed on <time id="commit-date" datetime="2026-11-30T16:55:03-05:00">2026-11-30T16:55:03-05:00</time><script>document.getElementById('commit-date').textContent = new Date(document.getElementById('commit-date').getAttribute('datetime')).toLocaleString();</script></footer>
 
 
   <script>
@@ -10387,12 +10387,13 @@ if (isEmbedded()) {
 kw-create in the same tick, and one that never answers leaves it standing, so
 the app is usable rather than blank either way (#83). */
 showUpload();
-/* Closing the tab, reloading, or navigating away takes the whole session
-with it: unsaved edits, which have no autosave to fall back on, and the file
-itself, which cost a sign-in or a hunt for a USB stick to get here (#66).
-This is the browser's own native prompt, not a custom dialog. */
+/* The browser's own close/reload/navigate prompt cannot be reworded, and its
+wording about unsaved changes would misstate a saved database; it therefore
+fires only while there are unsaved edits, which have no autosave to fall back
+on (#228). Letting a saved session go still costs a sign-in or a file hunt, but
+the deliberate Close confirmation says so in its own words (#66). */
 window.addEventListener('beforeunload', (e) => {
-    if (!hasDatabase())
+    if (!app.dirty)
         return;
     e.preventDefault();
     e.returnValue = true;
